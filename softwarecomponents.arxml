@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="20deb808-677b-4949-a9e3-34f2e9a67a47">
+      <SHORT-NAME>softwarecompnent</SHORT-NAME>
+      <ELEMENTS>
+        <APPLICATION-SW-COMPONENT-TYPE UUID="5ee4a34b-e0b3-4c33-824c-629eeef05bbf">
+          <SHORT-NAME>Algorithm_SWC</SHORT-NAME>
+          <PORTS>
+            <P-PORT-PROTOTYPE UUID="76746ba7-7beb-4258-a030-f6075524178b">
+              <SHORT-NAME>P_interiorlight</SHORT-NAME>
+            </P-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE UUID="fc90a9ab-f0a8-4d7d-b993-94abeaa665a9">
+              <SHORT-NAME>R_FrontRightdoor</SHORT-NAME>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE UUID="ad66b388-7fe5-4338-a6be-14b2707287b6">
+              <SHORT-NAME>R_Frontleftdoor</SHORT-NAME>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE UUID="6f6bdeb9-d7e9-40f4-a128-3cd58b47cacc">
+              <SHORT-NAME>R_Rearleftdoor_com</SHORT-NAME>
+              <CATEGORY></CATEGORY>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/Interface/Senderreciever_Rearleftdoor_Interface</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="cb378577-ad48-4785-9434-8b33f5838ae0">
+              <SHORT-NAME>Internalbehavior_Algorithm_SWC</SHORT-NAME>
+              <EVENTS>
+                <DATA-RECEIVED-EVENT UUID="d0f74e68-c19b-49dd-a6eb-5d7b8a3270a8">
+                  <SHORT-NAME>data recieved event_leftdoor</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/Algorithm_SWC/Internalbehavior_Algorithm_SWC/Algorithm_Runnable</START-ON-EVENT-REF>
+                  <DATA-IREF>
+                    <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_Frontleftdoor</CONTEXT-R-PORT-REF>
+                    <TARGET-DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_leftdoorinterface/leftdoorvariable</TARGET-DATA-ELEMENT-REF>
+                  </DATA-IREF>
+                </DATA-RECEIVED-EVENT>
+                <DATA-RECEIVED-EVENT UUID="295accde-3c87-4907-9715-ad74cc5c2771">
+                  <SHORT-NAME>data recieved event_rightdoor</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/Algorithm_SWC/Internalbehavior_Algorithm_SWC/Algorithm_Runnable</START-ON-EVENT-REF>
+                  <DATA-IREF>
+                    <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_FrontRightdoor</CONTEXT-R-PORT-REF>
+                    <TARGET-DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_rightdoorinterface/Rightdoorvariable</TARGET-DATA-ELEMENT-REF>
+                  </DATA-IREF>
+                </DATA-RECEIVED-EVENT>
+              </EVENTS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="d4b5b7f5-3031-42d1-abc3-eb3cbd0b6292">
+                  <SHORT-NAME>Algorithm_Runnable</SHORT-NAME>
+                  <DATA-READ-ACCESSS>
+                    <VARIABLE-ACCESS UUID="237eb997-d690-4d76-8b90-9ce88c9a8def">
+                      <SHORT-NAME>Data read access_Rightdoor</SHORT-NAME>
+                      <ACCESSED-VARIABLE>
+                        <AUTOSAR-VARIABLE-IREF>
+                          <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Interiorlight_SWC/R_Interiorlight</PORT-PROTOTYPE-REF>
+                          <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_rightdoorinterface/Rightdoorvariable</TARGET-DATA-PROTOTYPE-REF>
+                        </AUTOSAR-VARIABLE-IREF>
+                      </ACCESSED-VARIABLE>
+                    </VARIABLE-ACCESS>
+                    <VARIABLE-ACCESS UUID="7d3f948a-9a7f-4071-b340-9bae5a6190ae">
+                      <SHORT-NAME>Data read access_leftdoor</SHORT-NAME>
+                      <ACCESSED-VARIABLE>
+                        <AUTOSAR-VARIABLE-IREF>
+                          <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_Frontleftdoor</PORT-PROTOTYPE-REF>
+                          <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_rightdoorinterface/Rightdoorvariable</TARGET-DATA-PROTOTYPE-REF>
+                        </AUTOSAR-VARIABLE-IREF>
+                      </ACCESSED-VARIABLE>
+                    </VARIABLE-ACCESS>
+                  </DATA-READ-ACCESSS>
+                  <DATA-WRITE-ACCESSS>
+                    <VARIABLE-ACCESS UUID="9ed3b62a-dd7a-4aba-b0fe-0f843481148c">
+                      <SHORT-NAME>Data write access_Interiorlight</SHORT-NAME>
+                      <ACCESSED-VARIABLE>
+                        <AUTOSAR-VARIABLE-IREF>
+                          <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/P_interiorlight</PORT-PROTOTYPE-REF>
+                          <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_Interiorlightinterface/interiorlightvariable</TARGET-DATA-PROTOTYPE-REF>
+                        </AUTOSAR-VARIABLE-IREF>
+                      </ACCESSED-VARIABLE>
+                    </VARIABLE-ACCESS>
+                  </DATA-WRITE-ACCESSS>
+                  <SYMBOL>Algorithm_Runnable</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </APPLICATION-SW-COMPONENT-TYPE>
+        <COMPLEX-DEVICE-DRIVER-SW-COMPONENT-TYPE UUID="6747a396-e643-44c8-92ca-607af2e9a5d8">
+          <SHORT-NAME>CDD_SWC</SHORT-NAME>
+          <PORTS>
+            <P-PORT-PROTOTYPE UUID="29048336-8722-4ada-8220-af0c96e047be">
+              <SHORT-NAME>S_Frontleftdoor</SHORT-NAME>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE UUID="9423e0d8-8701-4803-85ea-4ca05567df3a">
+              <SHORT-NAME>S_Frontrightdoor</SHORT-NAME>
+            </P-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE UUID="265ebff7-45a2-4e7f-a4e7-4480eeb170c3">
+              <SHORT-NAME>S_Interiorlight </SHORT-NAME>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="1195b3f3-3e33-4785-af53-fd6b94ee6ad7">
+              <SHORT-NAME>Internalbehavior_CDD</SHORT-NAME>
+              <EVENTS>
+                <OPERATION-INVOKED-EVENT S="Operationinvokedevent_interiorlight" UUID="67fe5023-3156-4831-b67d-e525df913490">
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/CDD_SWC/Internalbehavior_CDD/Runnable_CDD</START-ON-EVENT-REF>
+                  <OPERATION-IREF>
+                    <CONTEXT-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/CDD_SWC/S_Interiorlight</CONTEXT-P-PORT-REF>
+                    <TARGET-PROVIDED-OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/Interface/CS_Rightdoorinterface/rightdoorfunction</TARGET-PROVIDED-OPERATION-REF>
+                  </OPERATION-IREF>
+                </OPERATION-INVOKED-EVENT>
+                <OPERATION-INVOKED-EVENT UUID="9b96fc4e-535b-41c6-81a3-fe768e2f6dc9">
+                  <SHORT-NAME>Operation InvokedEvent_Leftdoor</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/CDD_SWC/Internalbehavior_CDD/Runnable_CDD</START-ON-EVENT-REF>
+                  <OPERATION-IREF>
+                    <CONTEXT-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/CDD_SWC/S_Frontleftdoor</CONTEXT-P-PORT-REF>
+                    <TARGET-PROVIDED-OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/Interface/CS_leftdoorinterface/leftdoorfunction</TARGET-PROVIDED-OPERATION-REF>
+                  </OPERATION-IREF>
+                </OPERATION-INVOKED-EVENT>
+                <OPERATION-INVOKED-EVENT UUID="bab31eff-4944-4994-8a23-af3fd0a08933">
+                  <SHORT-NAME>Operation_invokedevent rightdoor</SHORT-NAME>
+                  <OPERATION-IREF>
+                    <CONTEXT-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/CDD_SWC/S_Frontrightdoor</CONTEXT-P-PORT-REF>
+                    <TARGET-PROVIDED-OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/Interface/CS_Interiorlightinterface/Interiorlightfunction</TARGET-PROVIDED-OPERATION-REF>
+                  </OPERATION-IREF>
+                </OPERATION-INVOKED-EVENT>
+              </EVENTS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="b88f1714-5724-4cab-b755-132ba4cb7a77">
+                  <SHORT-NAME>Runnable_CDD</SHORT-NAME>
+                  <SYMBOL>Runnable_CDD</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </COMPLEX-DEVICE-DRIVER-SW-COMPONENT-TYPE>
+        <SENSOR-ACTUATOR-SW-COMPONENT-TYPE UUID="972cbd5f-be4f-40cd-9a7e-c4174d28198b">
+          <SHORT-NAME>Frontleftdoor_SWC</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE UUID="5204324a-6aa7-4402-a50b-872e2160159d">
+              <SHORT-NAME>C_Frontleftdoor</SHORT-NAME>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE UUID="2b4a5b45-5163-41ba-9775-f9c3fa497a1f">
+              <SHORT-NAME>P_Frontleftdoor</SHORT-NAME>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="e34ea412-1a58-4701-a041-90163dffc452">
+              <SHORT-NAME>Internalbehaviour_leftdoor_SWC</SHORT-NAME>
+              <EVENTS>
+                <TIMING-EVENT UUID="54b5eabb-518d-40ee-90a4-be2a98220e9b">
+                  <SHORT-NAME>Timingevent_leftdoor</SHORT-NAME>
+                  <CATEGORY></CATEGORY>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/Frontleftdoor_SWC/Internalbehaviour_leftdoor_SWC/Leftdoor_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.1</PERIOD>
+                </TIMING-EVENT>
+              </EVENTS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="4e97ff96-f79c-4713-a2ab-7234ee082b3b">
+                  <SHORT-NAME>Leftdoor_Runnable</SHORT-NAME>
+                  <DATA-WRITE-ACCESSS>
+                    <VARIABLE-ACCESS UUID="4d995f71-54f6-41a2-84de-925404e4e9ca">
+                      <SHORT-NAME>datawriteaccess_leftdoor</SHORT-NAME>
+                      <ACCESSED-VARIABLE>
+                        <AUTOSAR-VARIABLE-IREF>
+                          <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/Frontleftdoor_SWC/P_Frontleftdoor</PORT-PROTOTYPE-REF>
+                          <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_leftdoorinterface/leftdoorvariable</TARGET-DATA-PROTOTYPE-REF>
+                        </AUTOSAR-VARIABLE-IREF>
+                      </ACCESSED-VARIABLE>
+                    </VARIABLE-ACCESS>
+                  </DATA-WRITE-ACCESSS>
+                  <SERVER-CALL-POINTS>
+                    <SYNCHRONOUS-SERVER-CALL-POINT UUID="9c284998-6fec-49c8-b63e-85aef589fc78">
+                      <SHORT-NAME>leftdoor_servercallpoint</SHORT-NAME>
+                      <OPERATION-IREF S="">
+                        <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Frontleftdoor_SWC/C_Frontleftdoor</CONTEXT-R-PORT-REF>
+                        <TARGET-REQUIRED-OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/Interface/CS_leftdoorinterface/leftdoorfunction</TARGET-REQUIRED-OPERATION-REF>
+                      </OPERATION-IREF>
+                    </SYNCHRONOUS-SERVER-CALL-POINT>
+                  </SERVER-CALL-POINTS>
+                  <SYMBOL>Leftdoor_Runnable</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </SENSOR-ACTUATOR-SW-COMPONENT-TYPE>
+        <SENSOR-ACTUATOR-SW-COMPONENT-TYPE UUID="720caead-838a-4960-887a-7c5b658f9ad7">
+          <SHORT-NAME>Frontrightdoor_SWC</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE UUID="cd96c995-2f74-483f-9d65-6787be9df03a">
+              <SHORT-NAME>C_Frontrightdoor</SHORT-NAME>
+            </R-PORT-PROTOTYPE>
+            <P-PORT-PROTOTYPE UUID="18ea884a-3d7c-458e-a309-f9acd3bc6042">
+              <SHORT-NAME>P_Frontrightdoor</SHORT-NAME>
+            </P-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="09b9db6c-6b38-4bef-82bc-b28900d8f2db">
+              <SHORT-NAME>Internalbehaviour_Rightdoor_SWC</SHORT-NAME>
+              <EVENTS>
+                <TIMING-EVENT UUID="44152c89-3c76-47de-96ee-d03fb213a227">
+                  <SHORT-NAME>Timingevent_rightdoor</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/Frontrightdoor_SWC/Internalbehaviour_Rightdoor_SWC/Rightdoor_Runnable</START-ON-EVENT-REF>
+                  <PERIOD>0.1</PERIOD>
+                </TIMING-EVENT>
+              </EVENTS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="c14c7ced-35d7-4cd2-abff-6ccd019ea35f">
+                  <SHORT-NAME>Rightdoor_Runnable</SHORT-NAME>
+                  <DATA-WRITE-ACCESSS>
+                    <VARIABLE-ACCESS UUID="f358811e-34a0-4a25-aad3-55fcf37d43d0">
+                      <SHORT-NAME>Datawriteaccess_rightdoor</SHORT-NAME>
+                      <ACCESSED-VARIABLE>
+                        <AUTOSAR-VARIABLE-IREF>
+                          <PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/Frontrightdoor_SWC/P_Frontrightdoor</PORT-PROTOTYPE-REF>
+                          <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_rightdoorinterface/Rightdoorvariable</TARGET-DATA-PROTOTYPE-REF>
+                        </AUTOSAR-VARIABLE-IREF>
+                      </ACCESSED-VARIABLE>
+                    </VARIABLE-ACCESS>
+                  </DATA-WRITE-ACCESSS>
+                  <SERVER-CALL-POINTS>
+                    <SYNCHRONOUS-SERVER-CALL-POINT UUID="ff690d06-e337-47ae-8895-76bc8fcb5037">
+                      <SHORT-NAME>Rightdoor_servercallpoint</SHORT-NAME>
+                      <OPERATION-IREF>
+                        <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Frontrightdoor_SWC/C_Frontrightdoor</CONTEXT-R-PORT-REF>
+                        <TARGET-REQUIRED-OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/Interface/CS_Rightdoorinterface/rightdoorfunction</TARGET-REQUIRED-OPERATION-REF>
+                      </OPERATION-IREF>
+                    </SYNCHRONOUS-SERVER-CALL-POINT>
+                  </SERVER-CALL-POINTS>
+                  <SYMBOL>Rightdor_Runnable</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </SENSOR-ACTUATOR-SW-COMPONENT-TYPE>
+        <SENSOR-ACTUATOR-SW-COMPONENT-TYPE UUID="15889552-a4f2-4ef5-8471-600e75913199">
+          <SHORT-NAME>Interiorlight_SWC</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE UUID="901bf454-60e4-4897-89d2-ad3edb1f3f8b">
+              <SHORT-NAME>C_interiorlight</SHORT-NAME>
+            </R-PORT-PROTOTYPE>
+            <R-PORT-PROTOTYPE UUID="9f52f3c5-1ef3-4612-b6e2-3d8737bf09d3">
+              <SHORT-NAME>R_Interiorlight</SHORT-NAME>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <INTERNAL-BEHAVIORS>
+            <SWC-INTERNAL-BEHAVIOR UUID="751c834d-bc18-4cd2-883a-a272006a319a">
+              <SHORT-NAME>Internalbehavior_Interiorlight_SWC</SHORT-NAME>
+              <EVENTS>
+                <DATA-RECEIVED-EVENT UUID="5f3ba1bf-9d58-4ac0-b3a1-1f8969da7156">
+                  <SHORT-NAME>DataRecievedEvent _interiorlight</SHORT-NAME>
+                  <START-ON-EVENT-REF DEST="RUNNABLE-ENTITY">/softwarecompnent/Interiorlight_SWC/Internalbehavior_Interiorlight_SWC/Runnable_Interiorlight</START-ON-EVENT-REF>
+                  <DATA-IREF>
+                    <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Interiorlight_SWC/R_Interiorlight</CONTEXT-R-PORT-REF>
+                    <TARGET-DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_Interiorlightinterface/interiorlightvariable</TARGET-DATA-ELEMENT-REF>
+                  </DATA-IREF>
+                </DATA-RECEIVED-EVENT>
+              </EVENTS>
+              <RUNNABLES>
+                <RUNNABLE-ENTITY UUID="0639720b-b8b6-4556-9178-535f1966446b">
+                  <SHORT-NAME>Runnable_Interiorlight</SHORT-NAME>
+                  <DATA-READ-ACCESSS>
+                    <VARIABLE-ACCESS UUID="228108e6-4f6b-4ec3-95db-6bf5f358346c">
+                      <SHORT-NAME>data read access_light</SHORT-NAME>
+                      <ACCESSED-VARIABLE>
+                        <AUTOSAR-VARIABLE-IREF>
+                          <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Interiorlight_SWC/R_Interiorlight</PORT-PROTOTYPE-REF>
+                          <TARGET-DATA-PROTOTYPE-REF DEST="VARIABLE-DATA-PROTOTYPE">/Interface/SR_Interiorlightinterface/interiorlightvariable</TARGET-DATA-PROTOTYPE-REF>
+                        </AUTOSAR-VARIABLE-IREF>
+                      </ACCESSED-VARIABLE>
+                    </VARIABLE-ACCESS>
+                  </DATA-READ-ACCESSS>
+                  <SERVER-CALL-POINTS>
+                    <SYNCHRONOUS-SERVER-CALL-POINT UUID="733aff82-1392-495a-bb40-d190331aa7f7">
+                      <SHORT-NAME>Interiorlight_servercallpoint</SHORT-NAME>
+                      <OPERATION-IREF>
+                        <CONTEXT-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Interiorlight_SWC/C_interiorlight</CONTEXT-R-PORT-REF>
+                        <TARGET-REQUIRED-OPERATION-REF DEST="CLIENT-SERVER-OPERATION">/Interface/CS_Interiorlightinterface/Interiorlightfunction</TARGET-REQUIRED-OPERATION-REF>
+                      </OPERATION-IREF>
+                    </SYNCHRONOUS-SERVER-CALL-POINT>
+                  </SERVER-CALL-POINTS>
+                  <SYMBOL>Runnable_Interiorlight</SYMBOL>
+                </RUNNABLE-ENTITY>
+              </RUNNABLES>
+            </SWC-INTERNAL-BEHAVIOR>
+          </INTERNAL-BEHAVIORS>
+        </SENSOR-ACTUATOR-SW-COMPONENT-TYPE>
+        <COMPOSITION-SW-COMPONENT-TYPE UUID="ad2f4322-debb-4588-850b-f7c9deadb211">
+          <SHORT-NAME>Toplevelcomposition</SHORT-NAME>
+          <PORTS>
+            <R-PORT-PROTOTYPE UUID="2a02e249-fe72-4844-bcf0-47b06887d98f">
+              <SHORT-NAME>R_Rearleftdoor_COM</SHORT-NAME>
+              <REQUIRED-INTERFACE-TREF DEST="SENDER-RECEIVER-INTERFACE">/Interface/Senderreciever_Rearleftdoor_Interface</REQUIRED-INTERFACE-TREF>
+            </R-PORT-PROTOTYPE>
+          </PORTS>
+          <COMPONENTS>
+            <SW-COMPONENT-PROTOTYPE UUID="d7ff0a54-ecb1-4cd0-95e1-8c7c50c555e5">
+              <SHORT-NAME>Algorithm_SWC</SHORT-NAME>
+              <TYPE-TREF DEST="APPLICATION-SW-COMPONENT-TYPE">/softwarecompnent/Algorithm_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE UUID="26c62451-f004-46cd-a81b-b055a0d0457f">
+              <SHORT-NAME>CDD_SWC</SHORT-NAME>
+              <TYPE-TREF DEST="COMPLEX-DEVICE-DRIVER-SW-COMPONENT-TYPE">/softwarecompnent/CDD_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE S="" UUID="2a84c53f-f52d-4cc0-b094-9cccfee5b71d">
+              <SHORT-NAME>Frontleftdoor_SWC</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/softwarecompnent/Frontleftdoor_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE S="" UUID="8af4fd63-ee06-4f29-9b1a-924987c00096">
+              <SHORT-NAME>Frontrightdoor_SWC</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/softwarecompnent/Frontrightdoor_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+            <SW-COMPONENT-PROTOTYPE UUID="1cf4b938-e001-43e2-92c1-b98dd9f63b83">
+              <SHORT-NAME>Interiorlight_SWC</SHORT-NAME>
+              <TYPE-TREF DEST="SENSOR-ACTUATOR-SW-COMPONENT-TYPE">/softwarecompnent/Interiorlight_SWC</TYPE-TREF>
+            </SW-COMPONENT-PROTOTYPE>
+          </COMPONENTS>
+          <CONNECTORS>
+            <ASSEMBLY-SW-CONNECTOR UUID="a0a6a978-4dae-45b8-b016-946313a0c329">
+              <SHORT-NAME> Assemblyconnector_CDD_to_interiorlight</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/CDD_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/CDD_SWC/S_Interiorlight</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Interiorlight_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Interiorlight_SWC/C_interiorlight</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            <ASSEMBLY-SW-CONNECTOR UUID="8493164d-4e60-48c3-9b7a-529f75a3d66b">
+              <SHORT-NAME>AssemblyConnector_Leftdoor_to_algorithm</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Frontleftdoor_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/Frontleftdoor_SWC/P_Frontleftdoor</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Algorithm_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_Frontleftdoor</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            <ASSEMBLY-SW-CONNECTOR UUID="2c822d1c-3b87-4301-a9bc-d253f0ed4b38">
+              <SHORT-NAME>AssemblyConnector_Rightdoor_to_Algorithm</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Frontrightdoor_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/Frontrightdoor_SWC/P_Frontrightdoor</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Algorithm_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_FrontRightdoor</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            <ASSEMBLY-SW-CONNECTOR UUID="c3361e8f-f107-4904-91ba-72bd0a7bd527">
+              <SHORT-NAME>Assemblyconnector_Algorithm_to_interiorlight</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Algorithm_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/P_interiorlight</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Interiorlight_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Interiorlight_SWC/R_Interiorlight</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            <ASSEMBLY-SW-CONNECTOR UUID="d65d5c35-b361-479b-8ee7-4ef051e3b65d">
+              <SHORT-NAME>Assemblyconnector_CDD_to_Rightdoor</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/CDD_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/CDD_SWC/S_Frontrightdoor</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Interiorlight_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Frontleftdoor_SWC/C_Frontleftdoor</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            <ASSEMBLY-SW-CONNECTOR UUID="60eaac25-a412-4524-83f3-f8c696a39484">
+              <SHORT-NAME>Assemblyconnector_CDD_to_leftdoor</SHORT-NAME>
+              <PROVIDER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/CDD_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-P-PORT-REF DEST="P-PORT-PROTOTYPE">/softwarecompnent/CDD_SWC/S_Frontleftdoor</TARGET-P-PORT-REF>
+              </PROVIDER-IREF>
+              <REQUESTER-IREF>
+                <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Frontleftdoor_SWC</CONTEXT-COMPONENT-REF>
+                <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Frontleftdoor_SWC/C_Frontleftdoor</TARGET-R-PORT-REF>
+              </REQUESTER-IREF>
+            </ASSEMBLY-SW-CONNECTOR>
+            <DELEGATION-SW-CONNECTOR UUID="91898c0f-d2c5-413e-870d-f862466ecab6">
+              <SHORT-NAME>Delegationconnector_rearleftdoor outerport</SHORT-NAME>
+              <INNER-PORT-IREF>
+                <R-PORT-IN-COMPOSITION-INSTANCE-REF>
+                  <CONTEXT-COMPONENT-REF DEST="SW-COMPONENT-PROTOTYPE">/softwarecompnent/Toplevelcomposition/Algorithm_SWC</CONTEXT-COMPONENT-REF>
+                  <TARGET-R-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_Rearleftdoor_com</TARGET-R-PORT-REF>
+                </R-PORT-IN-COMPOSITION-INSTANCE-REF>
+              </INNER-PORT-IREF>
+              <OUTER-PORT-REF DEST="R-PORT-PROTOTYPE">/softwarecompnent/Algorithm_SWC/R_Rearleftdoor_com</OUTER-PORT-REF>
+            </DELEGATION-SW-CONNECTOR>
+          </CONNECTORS>
+        </COMPOSITION-SW-COMPONENT-TYPE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE UUID="ec9d463e-18ea-4d2a-b520-bbd9b420a84b">
+      <SHORT-NAME>Interface</SHORT-NAME>
+      <ELEMENTS>
+        <CLIENT-SERVER-INTERFACE UUID="6190adf6-60b3-42e5-b033-d595239ff683">
+          <SHORT-NAME>CS_Interiorlightinterface</SHORT-NAME>
+          <OPERATIONS>
+            <CLIENT-SERVER-OPERATION UUID="cd38aef6-d11d-4a7f-bb48-c4953265ab3a">
+              <SHORT-NAME>Interiorlightfunction</SHORT-NAME>
+              <ARGUMENTS>
+                <ARGUMENT-DATA-PROTOTYPE UUID="2459c7fb-c0b4-4dd8-86e3-933cd2a20ce8">
+                  <SHORT-NAME>interiorlight_arguments</SHORT-NAME>
+                  <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+                  <DIRECTION>IN</DIRECTION>
+                </ARGUMENT-DATA-PROTOTYPE>
+              </ARGUMENTS>
+            </CLIENT-SERVER-OPERATION>
+          </OPERATIONS>
+        </CLIENT-SERVER-INTERFACE>
+        <CLIENT-SERVER-INTERFACE UUID="65880f8a-c934-43c9-9abb-1105bd298c8f">
+          <SHORT-NAME>CS_Rightdoorinterface</SHORT-NAME>
+          <OPERATIONS>
+            <CLIENT-SERVER-OPERATION UUID="d34012e5-55e5-4f95-a036-fb5442adf36c">
+              <SHORT-NAME>rightdoorfunction</SHORT-NAME>
+              <ARGUMENTS>
+                <ARGUMENT-DATA-PROTOTYPE UUID="2e3f75d3-13a8-4b71-a314-9e0905a81c49">
+                  <SHORT-NAME>rightdoor_argument</SHORT-NAME>
+                  <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+                  <DIRECTION>OUT</DIRECTION>
+                </ARGUMENT-DATA-PROTOTYPE>
+              </ARGUMENTS>
+            </CLIENT-SERVER-OPERATION>
+          </OPERATIONS>
+        </CLIENT-SERVER-INTERFACE>
+        <CLIENT-SERVER-INTERFACE UUID="be331339-7392-4f88-a7ff-946aec47561e">
+          <SHORT-NAME>CS_leftdoorinterface</SHORT-NAME>
+          <OPERATIONS>
+            <CLIENT-SERVER-OPERATION UUID="06f2997f-0f9e-4442-a6b0-0092e8762e20">
+              <SHORT-NAME>leftdoorfunction</SHORT-NAME>
+              <ARGUMENTS>
+                <ARGUMENT-DATA-PROTOTYPE UUID="f9456105-4de8-4380-8a7e-b7d6b6af0ec1">
+                  <SHORT-NAME>leftdoor_argument</SHORT-NAME>
+                  <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+                  <DIRECTION>OUT</DIRECTION>
+                </ARGUMENT-DATA-PROTOTYPE>
+              </ARGUMENTS>
+            </CLIENT-SERVER-OPERATION>
+          </OPERATIONS>
+        </CLIENT-SERVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE UUID="4a3f8d58-da5e-4eae-b0cc-a208abdf4625">
+          <SHORT-NAME>SR_Interiorlightinterface</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE UUID="4d8e13de-0d25-4a53-a09d-988fe59d7cfe">
+              <SHORT-NAME>interiorlightvariable</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE UUID="f482dc22-143b-46b0-b748-fad33b6a079e">
+          <SHORT-NAME>SR_leftdoorinterface</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE UUID="6dcbbc46-6e15-45f7-8ac3-9fe3a9c97d43">
+              <SHORT-NAME>leftdoorvariable</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE UUID="8e54a851-5e96-403c-adfd-e4fd7d93ed50">
+          <SHORT-NAME>SR_rightdoorinterface</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE UUID="2c8a2775-69d8-4469-b27e-2c03fd35cfb1">
+              <SHORT-NAME>Rightdoorvariable</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+        <SENDER-RECEIVER-INTERFACE UUID="e82b13e9-7764-49b6-9e81-888c80155844">
+          <SHORT-NAME>Senderreciever_Rearleftdoor_Interface</SHORT-NAME>
+          <DATA-ELEMENTS>
+            <VARIABLE-DATA-PROTOTYPE UUID="44d7cae4-c119-4b1c-a01f-e926b7d25ce8">
+              <SHORT-NAME>Rearleftdoor_variable</SHORT-NAME>
+              <TYPE-TREF DEST="IMPLEMENTATION-DATA-TYPE">/datatype/implementationdatatype/uint8</TYPE-TREF>
+            </VARIABLE-DATA-PROTOTYPE>
+          </DATA-ELEMENTS>
+        </SENDER-RECEIVER-INTERFACE>
+      </ELEMENTS>
+    </AR-PACKAGE>
+    <AR-PACKAGE UUID="8d0366ae-98d6-423b-b915-98ca70479fd4">
+      <SHORT-NAME>Software_Implementation</SHORT-NAME>
+      <ELEMENTS>
+        <SWC-IMPLEMENTATION UUID="df68ab65-1dac-4cad-820b-aa0b8f8d77b5">
+          <SHORT-NAME>Algorithm_SWC</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <SW-VERSION>1.0.0</SW-VERSION>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/softwarecompnent/Algorithm_SWC/Internalbehavior_Algorithm_SWC</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+        <SWC-IMPLEMENTATION UUID="f9b3711f-63cf-40fd-81ad-e0898ca893f7">
+          <SHORT-NAME>CDD_SWC</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <SW-VERSION>1.0.0</SW-VERSION>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/softwarecompnent/CDD_SWC/Internalbehavior_CDD</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+        <SWC-IMPLEMENTATION UUID="925a8b12-3392-4f5f-b776-0138733b70b8">
+          <SHORT-NAME>FrontRightdoor_SWC</SHORT-NAME>
+          <CATEGORY></CATEGORY>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <SW-VERSION>1.0.0</SW-VERSION>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/softwarecompnent/Frontrightdoor_SWC/Internalbehaviour_Rightdoor_SWC</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+        <SWC-IMPLEMENTATION UUID="8a57fa68-e1be-4768-803d-7f8f3ab3987f">
+          <SHORT-NAME>FrontleftDoor_SWC</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <SW-VERSION>1.0.0</SW-VERSION>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/softwarecompnent/Frontleftdoor_SWC/Internalbehaviour_leftdoor_SWC</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+        <SWC-IMPLEMENTATION UUID="d328ef16-1909-495e-bb4a-6bde73b458c3">
+          <SHORT-NAME>Interiorlight_SWC</SHORT-NAME>
+          <PROGRAMMING-LANGUAGE>C</PROGRAMMING-LANGUAGE>
+          <SW-VERSION>1.0.0</SW-VERSION>
+          <BEHAVIOR-REF DEST="SWC-INTERNAL-BEHAVIOR">/softwarecompnent/Interiorlight_SWC/Internalbehavior_Interiorlight_SWC</BEHAVIOR-REF>
+        </SWC-IMPLEMENTATION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

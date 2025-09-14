@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE UUID="557fd02d-9f77-4015-b2be-1babca35592d">
+      <SHORT-NAME>datatype</SHORT-NAME>
+      <SHORT-NAME-PATTERN></SHORT-NAME-PATTERN>
+      <AR-PACKAGES>
+        <AR-PACKAGE UUID="a3eb19a1-0b1f-49af-ac65-ac4e58c8460f">
+          <SHORT-NAME>basetype</SHORT-NAME>
+          <ELEMENTS>
+            <SW-BASE-TYPE UUID="b08cf5a8-106e-4a5c-b67c-f8c295b516a2">
+              <SHORT-NAME>uint8</SHORT-NAME>
+              <BASE-TYPE-SIZE>8</BASE-TYPE-SIZE>
+              <MEM-ALIGNMENT>8</MEM-ALIGNMENT>
+            </SW-BASE-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE UUID="861bf4b0-78f8-4ba4-8ecb-517ca7e240c1">
+          <SHORT-NAME>data_constraints</SHORT-NAME>
+          <ELEMENTS>
+            <DATA-CONSTR UUID="8236ce0c-1a8a-490a-a1a3-a26e3810105b">
+              <SHORT-NAME>uint8</SHORT-NAME>
+              <DATA-CONSTR-RULES>
+                <DATA-CONSTR-RULE>
+                  <INTERNAL-CONSTRS>
+                    <LOWER-LIMIT>0</LOWER-LIMIT>
+                    <UPPER-LIMIT>255</UPPER-LIMIT>
+                  </INTERNAL-CONSTRS>
+                </DATA-CONSTR-RULE>
+              </DATA-CONSTR-RULES>
+            </DATA-CONSTR>
+          </ELEMENTS>
+        </AR-PACKAGE>
+        <AR-PACKAGE UUID="ea8cc478-ab8d-413e-be16-a16e6eab7e7b">
+          <SHORT-NAME>implementationdatatype</SHORT-NAME>
+          <ELEMENTS>
+            <IMPLEMENTATION-DATA-TYPE UUID="b8c4b0d5-51e7-438a-8f4a-5be0f7fa2198">
+              <SHORT-NAME>uint8</SHORT-NAME>
+              <SW-DATA-DEF-PROPS>
+                <SW-DATA-DEF-PROPS-VARIANTS>
+                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/datatype/basetype/uint8</BASE-TYPE-REF>
+                    <DATA-CONSTR-REF DEST="DATA-CONSTR">/datatype/data_constraints/uint8</DATA-CONSTR-REF>
+                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                </SW-DATA-DEF-PROPS-VARIANTS>
+              </SW-DATA-DEF-PROPS>
+            </IMPLEMENTATION-DATA-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
